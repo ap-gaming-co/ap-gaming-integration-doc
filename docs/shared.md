@@ -2349,23 +2349,37 @@ namespace ChangeStatusForDepositWithdraw
     ]  
 }]
 ```
-### 3.13. FR009 – Get Hot Event V2 获取热门赛事 V2<img width="468" height="52" alt="image" src="https://github.com/user-attachments/assets/c0fa4380-ad94-4705-a4b6-2d1b017a5e77" />
- <a name="314-fr009-get-hot-event-v2"></a>
+### 3.13. FR009 – Get Hot Event V2 获取热门赛事 V2 <a name="314-fr009-get-hot-event-v2"></a>
 
 This service will return hot events configured by B2B Agent.
+此服务将返回由 B2B Operator 配置的热门赛事。
+
 
 Call the API along with the Sport name to get events. Each Sport has its own logic for getting hot events:
+调用此 API 时，需同时加入体育项目（Sport）名称，以获取对应的赛事。每个体育项目都有各自的热门赛事获取逻辑：
+
 
 - If the requested Sports are configured as B2B Hot Events on the Partner Service BO Site, the system will return the Hot Events for those Sports.
-- For requested Sports without configured Hot Events, the system automatically selects Hot Events when automatic selection is available for that Sport:
-    - Soccer: Hot Soccer Teams and Hot Leagues (events starting in the next 15 days), followed by the highest Money Line max bet.
-    - E-Sports: Hot E-Sports Teams and Hot Leagues (events starting in the next 15 days), followed by the highest Money Line max bet, for each Game.
-    - Other Sports: Hot Leagues (events starting in the next 15 days), followed by the highest Money Line max bet.
-- Automatic selection returns up to 50 Hot Events per Sport, or per Game for E-Sports, by default. This limit depends on the service configuration.
+•	如果请求的体育项目已在AP后台中配置为 B2B Hot Events： 系统将返回该体育项目所配置的热门赛事。
 
-The delay setting of the User/Agent identified by `userCode` determines the events and odds returned. Users with delay enabled receive only pre-match events with delayed odds. Users without delay may receive both pre-match and live events.
+- For requested Sports without configured Hot Events, the system automatically selects Hot Events when automatic selection is available for that Sport:
+•	如果请求的体育项目已在AP后台中配置为 B2B Hot Events： 系统将返回该体育项目所配置的热门赛事。
+
+    - Soccer: Hot Soccer Teams and Hot Leagues (events starting in the next 15 days), followed by the highest Money Line max bet.
+	o	足球（Soccer）： 优先选择热门足球球队（Hot Soccer Teams）及热门联赛（Hot Leagues）中，未来 15 天内开赛的赛事；随后按照独赢盘的最高投注限额进行排序。
+
+    - E-Sports: Hot E-Sports Teams and Hot Leagues (events starting in the next 15 days), followed by the highest Money Line max bet, for each Game.
+	o	电子竞技（E-Sports）： 针对每个游戏（Game），优先选择热门电竞战队及热门联赛中，未来 15 天内开赛的赛事；随后按照独赢盘的最高投注限额进行排序。
+
+    - Other Sports: Hot Leagues (events starting in the next 15 days), followed by the highest Money Line max bet.
+	o	其他体育项目（Other Sports）： 优先选择热门联赛中，未来 15 天内开赛的赛事；随后按照独赢盘的最高投注限额进行排序。
+
+- Automatic selection returns up to 50 Hot Events per Sport, or per Game for E-Sports, by default. This limit depends on the service configuration.
+- 自动选择数量限制： 默认情况下，每个体育项目最多返回 50 场热门赛事；电子竞技则是每个游戏最多返回 50 场。实际数量限制取决于服务端的配置。
 
 The Event IDs obtained from this API can be passed into the LoginV2 API to redirect players to the corresponding event page.
+通过此 API 获取的 Event ID，可以传入 LoginV2 API，将玩家重定向至对应的赛事页面。
+
 
 **Endpoint:**
 
@@ -2432,9 +2446,15 @@ namespace GetHotEventsV2
 
 V2 returns odds in `periods[]`, where `number` identifies each period. `inPlay` is `true` for a live event and `false` for a pre-match event. `parentEventId` is the parent event ID, or the event's own ID if it has no parent. For spreads and totals, `altLineId` is `0` for the main line or the corresponding ID for an alternate line.
 
+V2 在 periods[] 中返回赔率数据，其中 number 用于标识各个比赛阶段（Period）。
+- inPlay：如果是滚球赛事（Live Event），则为 true；如果是赛前赛事（Pre-match Event），则为 false。
+- parentEventId：表示父赛事（Parent Event）的 ID；如果该赛事没有父赛事，则返回赛事本身的 ID。
+- altLineId：适用于让分盘（Spreads）和大小盘（Totals）。如果是主盘口（Main Line），则为 0；如果是替代盘口（Alternate Line），则返回对应的 ID。
+
 **Response OK**
 
 Illustrative response using `oddsFormat=EU`, including two periods and main/alternate lines:
+以下为示例响应，使用 oddsFormat=EU，包含两个比赛阶段（Periods），以及主盘口（Main Line）和替代盘口（Alternate Lines）。
 
 ```json
 [
