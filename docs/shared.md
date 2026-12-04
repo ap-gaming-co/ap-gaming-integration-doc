@@ -24,6 +24,7 @@
         - [3.11. FR005 – Wager Feed – 投注资料](#311-fr005-wager-feed)
         - [3.12. FR006 – Announcement 公告](#312-fr006-announcement)
         - [3.13. FR009 – Get Hot Event 获取热门赛事](#313-fr009-get-hot-event)
+        - [3.13. FR009 – Get Hot Eventv2 获取热门赛事v2](#314-fr009-get-hot-event-v2)
         - [3.14. FR010 – Deep link 深层链接 ](#314-fr010-deep-link-content)
     - [4. Screens and Workflows 截图和工作流程](#4-screens-and-workflows)
     - [5. Appendix 附录](#5-appendix)
