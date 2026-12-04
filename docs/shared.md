@@ -2360,22 +2360,22 @@ Call the API along with the Sport name to get events. Each Sport has its own log
 
 
 - If the requested Sports are configured as B2B Hot Events on the Partner Service BO Site, the system will return the Hot Events for those Sports.
-- 如果请求的体育项目已在AP后台中配置为 B2B Hot Events： 系统将返回该体育项目所配置的热门赛事。
+ 如果请求的体育项目已在AP后台中配置为 B2B Hot Events： 系统将返回该体育项目所配置的热门赛事。
 
 - For requested Sports without configured Hot Events, the system automatically selects Hot Events when automatic selection is available for that Sport:
 - 如果请求的体育项目已在AP后台中配置为 B2B Hot Events： 系统将返回该体育项目所配置的热门赛事。
 
     - Soccer: Hot Soccer Teams and Hot Leagues (events starting in the next 15 days), followed by the highest Money Line max bet.
-    - 足球（Soccer）： 优先选择热门足球球队（Hot Soccer Teams）及热门联赛（Hot Leagues）中，未来 15 天内开赛的赛事；随后按照独赢盘的最高投注限额进行排序。
+     足球（Soccer）： 优先选择热门足球球队（Hot Soccer Teams）及热门联赛（Hot Leagues）中，未来 15 天内开赛的赛事；随后按照独赢盘的最高投注限额进行排序。
 
     - E-Sports: Hot E-Sports Teams and Hot Leagues (events starting in the next 15 days), followed by the highest Money Line max bet, for each Game.
-    - 电子竞技（E-Sports）： 针对每个游戏（Game），优先选择热门电竞战队及热门联赛中，未来 15 天内开赛的赛事；随后按照独赢盘的最高投注限额进行排序。
+     电子竞技（E-Sports）： 针对每个游戏（Game），优先选择热门电竞战队及热门联赛中，未来 15 天内开赛的赛事；随后按照独赢盘的最高投注限额进行排序。
 
     - Other Sports: Hot Leagues (events starting in the next 15 days), followed by the highest Money Line max bet.
-    - 其他体育项目（Other Sports）： 优先选择热门联赛中，未来 15 天内开赛的赛事；随后按照独赢盘的最高投注限额进行排序。
+     其他体育项目（Other Sports）： 优先选择热门联赛中，未来 15 天内开赛的赛事；随后按照独赢盘的最高投注限额进行排序。
 
 - Automatic selection returns up to 50 Hot Events per Sport, or per Game for E-Sports, by default. This limit depends on the service configuration.
-- 自动选择数量限制： 默认情况下，每个体育项目最多返回 50 场热门赛事；电子竞技则是每个游戏最多返回 50 场。实际数量限制取决于服务端的配置。
+ 自动选择数量限制： 默认情况下，每个体育项目最多返回 50 场热门赛事；电子竞技则是每个游戏最多返回 50 场。实际数量限制取决于服务端的配置。
 
 The Event IDs obtained from this API can be passed into the LoginV2 API to redirect players to the corresponding event page.
 通过此 API 获取的 Event ID，可以传入 LoginV2 API，将玩家重定向至对应的赛事页面。
